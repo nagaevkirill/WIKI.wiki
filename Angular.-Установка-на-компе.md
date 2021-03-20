@@ -5,7 +5,7 @@
 1. Изменить политику выполнения для PowerShell. Для этого запускаем PS от имени администратора, вставляем `Set-ExecutionPolicy RemoteSigned` подтверждаем действие для всех, нажимаем - А
 1. Navigate to the folder where you want to make your angular app. I went to my C:/ directory in my PowerShell to run the following command. I am calling mine “my-new-angular-app” but you can name it anything you like.
 `ng new my-new-angular-app`
-1. Для того, чтобы запустить приложение вводим ng serve
+1. Для того, чтобы запустить приложение вводим `ng serve`
 
 
 
