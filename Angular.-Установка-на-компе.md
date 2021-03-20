@@ -1,6 +1,8 @@
 Установка Angular на windows:
 1. Install Node JS with default settings for everything https://nodejs.org/en/download/
-1. dssadsad
+1. dssadsad1. 
+1. dfgdf
+1. ghfgh
 
 Download Visual Studio Code: https://code.visualstudio.com/download
 Open PowerShell in admin mode. Install Angular CLI:
