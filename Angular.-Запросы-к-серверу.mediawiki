@@ -2,7 +2,8 @@ Angular. Запросы к серверу
 
 1. Для начала надо в app.module подключить модуль HttpClientModule 
  import { HttpClientModule } from '@angular/common/http';
-также прописать там же модуль в imports
+также прописать там же модуль в imports.
+
 2. Далее на странице с кодом, например в app.component.ts импортировать HttpClient
  import { HttpClient } from '@angular/common/http';
 3. В конструкторе объявить private http: HttpClient 
