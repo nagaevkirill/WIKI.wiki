@@ -1,4 +1,4 @@
-1. Установить Git CLI `https://git-scm.com/download/win`
+1. Установить Git CLI https://git-scm.com/download/win
 2. Создать новую папку и скачать проект сервера запросов отсюда `git clone https://github.com/joeeames/thinksterio-fundamentals-of-angular.git`
 3. Зайти в папку server, запустить `npm install` затем `npm start`.
 4. Список ресурсов:
