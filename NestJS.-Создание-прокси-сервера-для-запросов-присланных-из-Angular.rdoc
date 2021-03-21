@@ -1,5 +1,12 @@
 Прокси-сервер для пересылки запросов в Angular можно скачать отсюда:
  git clone https://github.com/nagaevkirill/nestjs-proxy-server.git
+Установить не забыть npm install
+
+Запуск сервера: npm run start
+
+Или создать чистый проект
+ https://docs.nestjs.com/first-steps
+и добавить в него следующее:
 
 a. Включить в main.js CORS:
  import { NestFactory } from '@nestjs/core';
