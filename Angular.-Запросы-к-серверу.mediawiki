@@ -1,0 +1,17 @@
+Angular. Запросы к серверу
+
+1. Для начала надо в app.module подключить модуль HttpClientModule 
+ import { HttpClientModule } from '@angular/common/http';
+также прописать там же модуль в imports
+2. Далее на странице с кодом, например в app.component.ts импортировать HttpClient
+ import { HttpClient } from '@angular/common/http';
+3. В конструкторе объявить private http: HttpClient 
+ constructor(private http: HttpClient){  }
+4. Теперь можно например в ngOnInit() обратиться к http:
+ ngOnInit(){
+    console.log('start get req');
+    this.http.get('http://localhost:3000/movies')
+    .subscribe(data => {
+      console.log(data);
+    })
+  }
