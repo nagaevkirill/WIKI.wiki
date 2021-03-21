@@ -1,0 +1,10 @@
+1. Установить Git CLI
+2. Создать новую папку и скачать проект сервера запросов отсюда `git clone https://github.com/joeeames/thinksterio-fundamentals-of-angular.git`
+3. Зайти в папку server, запустить `npm install` затем `npm start`.
+4. Список ресурсов:
+* http://localhost:3000/movies
+* http://localhost:3000/actors 
+* http://localhost:3000/rentalList 
+* http://localhost:3000/logins 
+* http://localhost:3000/watchList 
+* Home http://localhost:3000`
