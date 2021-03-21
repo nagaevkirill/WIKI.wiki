@@ -8,3 +8,5 @@
 * http://localhost:3000/logins 
 * http://localhost:3000/watchList 
 * Home http://localhost:3000`
+
+**Чтобы сбросить базу данных `npm run restoredb`**
