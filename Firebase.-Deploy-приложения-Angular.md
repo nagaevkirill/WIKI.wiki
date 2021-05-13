@@ -5,3 +5,5 @@ npm install -g firebase-tools
 4. Инициализируем проект firebase init, выбираем среди возможностей - Hosting, указываем нужный нам проект
 5. Командой firebase deploy закидываем папку public в проект в облако
 
+6. В конце получаем ссылки на приложуху http://joxi.ru/Dr8lD4MTJMPaGr
+
