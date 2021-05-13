@@ -7,3 +7,5 @@ npm install -g firebase-tools
 
 6. В конце получаем ссылки на приложуху http://joxi.ru/Dr8lD4MTJMPaGr
 
+По итогу можно закидывать собранные проекты Ангуляр в папку public и быстро их деплоить на хостинг командой firebase deploy
+
