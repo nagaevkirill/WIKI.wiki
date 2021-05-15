@@ -6,6 +6,10 @@
 
 4. git branch -M main
 
-5. git push -u origin main
+5. git config --global user.email "bmxrider@mail.ru"
 
-6. Ввести логин и пароль
+6. git commit -m "init"
+
+7. git push -u origin main
+
+8. Ввести логин и пароль
