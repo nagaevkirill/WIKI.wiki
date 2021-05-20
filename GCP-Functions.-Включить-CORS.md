@@ -1,0 +1,1 @@
+![](http://joxi.ru/5mdxyvqcaaK9Lm)
