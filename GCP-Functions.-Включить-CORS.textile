@@ -3,3 +3,5 @@
 res.set('Access-Control-Allow-Origin', '*');
 
 "http://joxi.ru/5mdxyvqcaaK9Lm":http://joxi.ru/5mdxyvqcaaK9Lm
+
+"https://cloud.google.com/functions/docs/writing/http#handling_cors_requests":https://cloud.google.com/functions/docs/writing/http#handling_cors_requests
