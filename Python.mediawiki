@@ -34,10 +34,10 @@ https://www.youtube.com/watch?v=rsG1Y5k-9jo
 
 4. Добавляем/обновляем пакеты в виртуальной среде
  pip freeze - распечатывает установленные пакеты
-
  pip install -U pip setuptools - обновление пакетов pip и setuptools
-
  pip install requests lxml - установка доп библиотек
+
+ pip uninstall lxml -y - для удаления библиотек(и)
 
 
 
