@@ -12,4 +12,4 @@
 
 7. git push -u origin main
 
-8. Ввести логин и пароль
+8. Ввести логин и пароль (сейчас это ТОКЕН! https://github.com/settings/tokens)
