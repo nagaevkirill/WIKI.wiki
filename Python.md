@@ -10,7 +10,6 @@ https://www.python.org/downloads/
 2. Установка PIP и VENV (виртуальное кружение)
 Полезное видео про Виртуальное окружение в Python, Менеджер пакетов PIP, Файл requirements.txt
 https://www.youtube.com/watch?v=rsG1Y5k-9jo
-
 для Windows
 py -m pip install --upgrade pip
 py -m pip install --user virtualenv (прописать указанный в варнинге путь в Path)
