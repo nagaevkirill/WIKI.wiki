@@ -56,7 +56,7 @@ https://www.youtube.com/watch?v=rsG1Y5k-9jo
  2. активировать вирт окружение - .\venv\Scripts\activate
  3. установка, используя файл requirements.txt - pip install -r requirements.txt
  
-
+1
 
 
 
