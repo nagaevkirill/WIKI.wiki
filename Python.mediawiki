@@ -1,11 +1,11 @@
-# Django
-## Проект 1
+Django
+Проект 1
 https://www.python.org/downloads/
 
-### Настройка ПК
+Настройка ПК
 
 1. Установить Python3 на ПК 
-https://www.python.org/downloads/
+ https://www.python.org/downloads/
 
 2. Установка PIP и VENV (виртуальное кружение)
 Полезное видео про Виртуальное окружение в Python, Менеджер пакетов PIP, Файл requirements.txt
