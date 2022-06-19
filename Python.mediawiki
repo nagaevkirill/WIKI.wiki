@@ -1,6 +1,6 @@
 Django
-Проект 1
-https://www.python.org/downloads/
+Проект 1 Калькулятор курса валют
+ https://www.youtube.com/watch?v=mrn_Jqh_Zyo
 
 Настройка ПК
 
