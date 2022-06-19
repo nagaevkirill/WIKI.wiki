@@ -44,6 +44,11 @@ https://www.youtube.com/watch?v=rsG1Y5k-9jo
 
  pip uninstall lxml -y - для удаления библиотек(и)
 
+5. Генерируем файл requirements.txt
+ pip freeze > requirements.txt
+
+6. Отключение вирт окружения
+ deactivate
 
 
 
