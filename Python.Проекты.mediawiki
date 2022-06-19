@@ -1,3 +1,7 @@
-1. Django
+Django
  Калькулятор курса валют
  https://www.youtube.com/watch?v=mrn_Jqh_Zyo
+
+Прикладные программы
+ PDF в MP3:
+ https://youtu.be/Q0lHb-FCATk
