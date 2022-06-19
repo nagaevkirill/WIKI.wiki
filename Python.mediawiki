@@ -20,7 +20,7 @@ https://www.youtube.com/watch?v=rsG1Y5k-9jo
   python3 -m pip install --user --upgrade pip
   python3 -m pip install --user virtualenv
 
-3. создать и активировать в проекте VENV.
+3. создать и активировать в проекте VENV (синтаксис для PS)
 
 Предварительно требуется разрешить выполнение скриптов в PowerShell - Изменить политику выполнения для PowerShell.
  Для этого запускаем PS от имени администратора, вставляем Set-ExecutionPolicy RemoteSigned
@@ -32,7 +32,7 @@ https://www.youtube.com/watch?v=rsG1Y5k-9jo
  Затем активируем окружение
  .\venv\Scripts\Activate
 
-4. Добавляем/обновляем пакеты в виртуальной среде
+4. Добавляем/обновляем пакеты в виртуальной среде (синтаксис для PS)
  pip freeze - распечатывает установленные пакеты
  pip install -U pip setuptools - обновление пакетов pip и setuptools
  pip install requests lxml - установка доп библиотек
