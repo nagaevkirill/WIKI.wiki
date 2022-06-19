@@ -19,7 +19,7 @@ python3 -m pip install --user --upgrade pip
 python3 -m pip install --user virtualenv
 
 3. создать в проекте VENV и активировать
-Предварительно требуется разрешить выполнение скриптов в PowerShell
+Предварительно требуется разрешить выполнение скриптов в PowerShell - Изменить политику выполнения для PowerShell. Для этого запускаем PS от имени администратора, вставляем Set-ExecutionPolicy RemoteSigned подтверждаем действие для всех, нажимаем - А
 python.exe -m venv venv
 .\venv\Scripts\Activate
 
