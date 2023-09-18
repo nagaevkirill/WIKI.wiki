@@ -28,6 +28,16 @@
 10. далее не забываем сменить пользователю guest пароль
 11. создаем при необходимости vhost и очередь в нем
 12. биндим к очереди exchanger (топик) например direct
-13. страница с HTTP API https://pulse.mozilla.org/api/index.html
-![post_message_rabbitmq](https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8e22-bfe77df796ed)
-hjghjghj
+13. выдаем прав нашему пользователю (или созданному для работы с api) на очередь
+14. страница с HTTP API https://pulse.mozilla.org/api/index.html
+15. пример POST запроса с отправкой сообщений в vhost "main" топик "amq.direct" в очередь "dev"
+
+https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8e22-bfe77df796ed
+ POST http://82.146.57.126:15672/api/exchanges/main/amq.direct/publish
+ payload JSON, логин/пароль указываем в Basic Auth
+ {
+ 	"properties":{},
+ 	"routing_key":"dev",
+ 	"payload":"my body",
+ 	"payload_encoding":"string"
+ }
