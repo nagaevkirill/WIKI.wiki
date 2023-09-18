@@ -1,0 +1,18 @@
+1. Используем VPS сервер Ubuntu 22, подключаемся по ssh
+// настройка firewall ufw
+2. устанавливаем firewall - apt install ufw // отличный гайд по ufw на openocean https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04
+3. смотрим список правил и активирован ли он ufw status verbose
+4. добавляем правило для ssh : ufw allow ssh, убедимся через п.3, что правило создано
+5. активируем ufw: ufw enable
+6. проверяем, что соединение ssh не отвалилось
+// установка RabbitMQ
+1. проще всего использовать скрипт для установки из стороннего репозитория, инструкция https://www.rabbitmq.com/install-debian.html
+2. создаем на сервере bash скрипт, new.sh
+3. вставляем в него код со страницы, запускаем
+4. после установки проверяем, что rabbitmq запущен, командой systemctl status rabbitmq-server 
+stop the local node:
+sudo systemctl stop rabbitmq-server 
+start it back:
+sudo systemctl start rabbitmq-server
+5. апвапвап
+
