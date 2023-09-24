@@ -1,0 +1,1 @@
+https://github.com/nagaevkirill/rabbitmq_basic_publish_consume
