@@ -1,6 +1,6 @@
     import pika
  
-    creds = pika.credentials.PlainCredentials('user', 'username')
+    creds = pika.credentials.PlainCredentials('user', 'userpass')
  
     connection = pika.BlockingConnection(pika.ConnectionParameters('82.146.**.126', '5672', 'main', creds))
     channel = connection.channel()
