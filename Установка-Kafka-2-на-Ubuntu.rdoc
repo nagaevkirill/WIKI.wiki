@@ -14,3 +14,6 @@ https://kafka.apache.org/quickstart
  $ bin/kafka-console-producer.sh --topic quickstart-events --bootstrap-server localhost:9092
 * READ THE EVENTS
  $ bin/kafka-console-consumer.sh --topic quickstart-events --from-beginning --bootstrap-server localhost:9092
+
+Далее забрать права у пользователя kafka и ограничить логин под ним, смотреть Шаг 6 на digital ocean
+
