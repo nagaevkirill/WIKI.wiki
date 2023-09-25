@@ -2,5 +2,5 @@ https://www.digitalocean.com/community/tutorials/how-to-install-apache-kafka-on-
 
 ОБЯЗАТЕЛЬНО надо изменить пути к логам и файлу настроек zookeeper с /tmp на пользовательские kafka, чтобы при каждой перезагрузке сервера не терять логи и не было проблем с zookeeper-ом, он не видит свои настройки и генерирует новый ClusterID и поэтому после старта не может запустить старый кафка кластер
 
-в настройках server.properties путь к логам
-в настройках zookeeper.properties путь dirData (подробнее тут https://stackoverflow.com/questions/59481878/unable-to-start-kafka-with-zookeeper-kafka-common-inconsistentclusteridexceptio)
+* в настройках server.properties путь к логам
+* в настройках zookeeper.properties путь dirData (подробнее тут https://stackoverflow.com/questions/59481878/unable-to-start-kafka-with-zookeeper-kafka-common-inconsistentclusteridexceptio)
