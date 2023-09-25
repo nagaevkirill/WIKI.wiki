@@ -10,7 +10,7 @@
 1. проще всего использовать скрипт для установки из стороннего репозитория, инструкция https://www.rabbitmq.com/install-debian.html
 2. создаем на сервере bash скрипт, new.sh
 3. вставляем в него код со страницы, запускаем командой bash new.sh
-4. после установки проверяем, что rabbitmq запущен, командой systemctl status rabbitmq-server
+4. после установки проверяем, что rabbitmq запущен, командой systemctl status rabbitmq-server - > в статусе Active: active (running)
  доп команды для старта и остановки: 
  # stop the local node
  sudo systemctl stop rabbitmq-server 
