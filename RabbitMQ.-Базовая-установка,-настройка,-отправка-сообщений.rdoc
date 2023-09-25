@@ -26,7 +26,7 @@
 
  # tag the user with "administrator" for full management UI and HTTP API access
  rabbitmqctl set_user_tags username administrator
-10. далее не забываем сменить пользователю guest пароль
+10. входим через web интерфейс, далее не забываем сменить пользователю guest пароль
 11. создаем при необходимости vhost и очередь в нем
 12. биндим к очереди exchanger (топик) например direct
 13. выдаем прав нашему пользователю (или созданному для работы с api) на очередь
