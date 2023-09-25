@@ -4,3 +4,13 @@ https://www.digitalocean.com/community/tutorials/how-to-install-apache-kafka-on-
 
 * в настройках server.properties путь к логам
 * в настройках zookeeper.properties путь dirData (подробнее тут https://stackoverflow.com/questions/59481878/unable-to-start-kafka-with-zookeeper-kafka-common-inconsistentclusteridexceptio)
+
+
+Проверка работоспособности ТУТ (в digital ocean она устаревшая)
+https://kafka.apache.org/quickstart
+* CREATE A TOPIC TO STORE YOUR EVENTS
+$ bin/kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
+* WRITE SOME EVENTS INTO THE TOPIC
+$ bin/kafka-console-producer.sh --topic quickstart-events --bootstrap-server localhost:9092
+* READ THE EVENTS
+$ bin/kafka-console-consumer.sh --topic quickstart-events --from-beginning --bootstrap-server localhost:9092
