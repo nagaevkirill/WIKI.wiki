@@ -1,6 +1,7 @@
 1. Используем VPS сервер Ubuntu 22, подключаемся по ssh
 // настройка firewall ufw
 2. устанавливаем firewall - apt install ufw // отличный гайд по ufw на openocean https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04
+можно отключить ipv6 sudo nano /etc/default/ufw Change the line that says: IPV6=yes to IPV6=no
 3. смотрим список правил и активирован ли он ufw status verbose (по умолчанию все входящие соединения дропаются, поэтому надо сперва добавить правило для ssh)
 4. добавляем правило для ssh : ufw allow ssh, убедимся через п.3, что правило создано
 5. активируем ufw: ufw enable
