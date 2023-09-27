@@ -17,4 +17,4 @@ https://kafka.apache.org/quickstart
 
 Далее забрать права у пользователя kafka и ограничить логин под ним, смотреть Шаг 6 на digital ocean
 
-ВАЖНО! Чтобы заработала возможность подключаться извне, надо в server.properties раскомментить advertised.listeners=PLAINTEXT://82.146.**.223:9092
+ВАЖНО! Чтобы заработала возможность подключаться извне, надо в server.properties раскомментить и отредактировать  advertised.listeners=PLAINTEXT://82.146.**.223:9092
