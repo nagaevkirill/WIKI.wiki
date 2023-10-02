@@ -1,0 +1,1 @@
+https://www.conduktor.io/kafka/how-to-send-large-messages-in-apache-kafka/
