@@ -7,7 +7,7 @@
 Создание образа
  docker build -t angular-simple .
 Запуск контейнера с образов (с пробросом портов)
- docker run -p 127.0.0.1:777:80 angular-simple
+ docker run -p 0.0.0.0:80:80 angular-simple
 Пример Dockerfile для запуска сервера httpd (apache)
  FROM httpd:2.4
  COPY ./ /usr/local/apache2/htdocs/
