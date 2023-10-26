@@ -1,3 +1,0 @@
-Полезное видео (база) https://www.youtube.com/watch?v=JC_OyWpqNSA
-Первые шаги оф сайт https://docs.docker.com/get-started/02_our_app/
-Установка на Ubuntu 20+ https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
