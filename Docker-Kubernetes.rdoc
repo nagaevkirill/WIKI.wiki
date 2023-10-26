@@ -4,3 +4,7 @@
  https://docs.docker.com/get-started/02_our_app/
 Установка на Ubuntu 20+
  https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+Создание образа
+ docker build -t angular-simple .
+Запуск контейнера с образов (с пробросом портов)
+ docker run -p 127.0.0.1:777:80 angular-simple
