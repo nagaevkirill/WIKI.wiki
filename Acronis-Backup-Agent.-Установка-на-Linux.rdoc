@@ -1,0 +1,5 @@
+ wget -O Backup_Agent_for_Linux_x86_64_latest.bin "https://cloud.acronis-infoprotect.ru/bc/api/ams/links/agents/redirect?language=multi&system=linux&architecture=64&productType=enterprise"
+
+ chmod +x Backup_Agent_for_Linux_x86_64_latest.bin 
+
+ ./Backup_Agent_for_Linux_x86_64_latest.bin
