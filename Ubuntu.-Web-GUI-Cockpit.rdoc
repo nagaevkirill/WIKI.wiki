@@ -1,0 +1,10 @@
+Ссылка на проект https://cockpit-project.org/running.html
+
+Установка на Ubuntu 22
+ . /etc/os-release
+ sudo apt install -t ${VERSION_CODENAME}-backports cockpit
+
+Вход 
+ https://srv2.******.ru:9090/
+
+под root ом не пустит, требуется создать новую учетку с правами админа
