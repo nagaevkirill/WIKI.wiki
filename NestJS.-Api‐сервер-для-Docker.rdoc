@@ -1,6 +1,3 @@
-Прокси-сервер для пересылки запросов в Angular можно скачать отсюда:
- git clone https://github.com/nagaevkirill/nestjs-proxy-server.git
-
 * Cоздаем стандартный проект
  nest new api-server или качаем отсюда https://github.com/nagaevkirill/api-nestjs-docker
 
