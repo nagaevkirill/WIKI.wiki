@@ -1,5 +1,6 @@
 * Cоздаем стандартный проект
  nest new api-server или качаем отсюда https://github.com/nagaevkirill/api-nestjs-docker
+ git clone https://github.com/nagaevkirill/api-nestjs-docker.git
 
 * Добавляем Dockerfile (если его нет)
  FROM alpine:latest
