@@ -1,0 +1,29 @@
+Прокси-сервер для пересылки запросов в Angular можно скачать отсюда:
+ git clone https://github.com/nagaevkirill/nestjs-proxy-server.git
+
+* Cоздаем стандартный проект
+ nest new api-server или качаем отсюда https://github.com/nagaevkirill/api-nestjs-docker
+
+* Добавляем Dockerfile (если его нет)
+ FROM alpine:latest
+ 
+ RUN apk update
+ 
+ RUN apk add mc
+ 
+ RUN apk add nodejs
+ 
+ RUN apk add npm
+ 
+ COPY . /opt/api
+ 
+ WORKDIR /opt/api
+ 
+ RUN npm install
+ 
+ CMD node dist/main.js
+ 
+ expose 3000
+собранный проект в папке dist
+
+требуется установить модули командой npm install
