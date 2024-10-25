@@ -9,3 +9,8 @@
 7. для Ubuntu 22 требуется фикс (https://stackoverflow.com/questions/72133316/libssl-so-1-1-cannot-open-shared-object-file-no-such-file-or-directory)
 * wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.23_amd64.deb
 * sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.23_amd64.deb
+
+
+
+Полезные материалы
+https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1send_message.html
