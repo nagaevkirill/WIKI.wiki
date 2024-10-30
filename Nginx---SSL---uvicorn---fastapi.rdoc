@@ -1,17 +1,30 @@
 # **Для того чтобы запустить FastAPI сервер на порту 8000 через Uvicorn и настроить редирект на SSL с помощью Nginx, следуйте этим инструкциям:**
 
 ## # 1. Запуск FastAPI приложения с помощью Uvicorn:
-Убедитесь, что у вас установлен FastAPI и Uvicorn. Если еще не установлено, выполните:
+создать python проект
 
-`apt install python3-pip -y`
+ apt install python3.10-venv
+ apt install python3-pip -y
+ python3 -m venv api-mq-sender
+ cd api-mq-sender
 
-`pip install fastapi uvicorn -y`
+добавить FastAPI и Uvicorn. Если еще не установлено, выполните:
+ pip install fastapi uvicorn
+
+добавить main.py:
+
+ from fastapi import FastAPI
+ app = FastAPI()
+ 
+ @app.get("/")
+ async def root():
+     return {"message": "Hello World"
 
 Запустите FastAPI приложение:
 
 Bash
 
-`uvicorn main:app --host 0.0.0.0 --port 8000`
+ uvicorn main:app --host 0.0.0.0 --port 8000
 
 Здесь main:app предполагает, что ваш файл называется main.py и содержит объект app из FastAPI.
 
