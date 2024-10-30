@@ -39,7 +39,8 @@ Bash
 
 Установите Certbot и настройте сертификаты:
  sudo apt install certbot python3-certbot-nginx
- sudo certbot --nginx -d ваш_домен -d www.ваш_домен
+
+ sudo certbot --nginx -d own.domain.com
 
 Следуйте инструкциям для завершения получения сертификата.
 По итогу создается серт и происходит автоматическое конфигурирование дефолтных конфигов nginx.
@@ -48,55 +49,36 @@ Bash
 
 === Настройка Nginx для редиректа и прокси:
 
-Откройте файл конфигурации /etc/nginx/sites-available/ваш_сайт
+Откройте файл конфигурации
+ nano /etc/nginx/sites-available/default
 
-**ВНИМАНИЕ**! Cert-Bot самостоятетельновносит настройки в эти конфиги, поэтому применить параметры удалось, только прописав их в /etc/nginx/sites-available/default:
+ server {
+     listen 80;
+     server_name gw1.nagayev.ru;
+ 
+     return 301 https://$host$request_uri;
+ }
+ 
+ server {
+     listen 443 ssl; 
+     server_name gw1.nagayev.ru; 
+ 
+     ssl_certificate /etc/letsencrypt/live/gw1.nagayev.ru/fullchain.pem;
+     ssl_certificate_key /etc/letsencrypt/live/gw1.nagayev.ru/privkey.pem;
+ 
+     location / {
+         proxy_pass http://127.0.0.1:8000;  # Uvicorn api server deployed
+         proxy_set_header Host $host;
+         proxy_set_header X-Real-IP $remote_addr;
+         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+         proxy_set_header X-Forwarded-Proto $scheme;
+     }
+ }
 
-Bash
-
-`sudo nano /etc/nginx/sites-available/ваш_сайт`
-
-Добавьте следующие настройки:
-
-plaintext
-
-server {
-    listen 80;
-    server_name ваш_домен www.ваш_домен;
-
-    # Перенаправление HTTP на HTTPS
-    return 301 https://$host$request_uri;
-}
-
-server {
-    listen 443 ssl;
-    server_name ваш_домен www.ваш_домен;
-
-    ssl_certificate /etc/letsencrypt/live/ваш_домен/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/ваш_домен/privkey.pem;
-
-    location / {
-        proxy_pass http://127.0.0.1:8000;  # Прокси-передача на порт 8000, где работает Uvicorn
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
 
 Активируйте сайт и перезапустите Nginx:
 
-Создайте символическую ссылку для настройки (может не понадобится, если ранее редактировался файл default:
-
-Bash
-
-sudo ln -s /etc/nginx/sites-available/ваш_сайт /etc/nginx/sites-enabled/
-
-Перезапустите Nginx для применения настроек:
-
-Bash
-
-sudo systemctl restart nginx
+ sudo systemctl restart nginx
 
 После выполнения этих шагов ваше FastAPI приложение будет работать на порту 8000 и обрабатываться Nginx с редиректом на HTTPS.
 
@@ -107,4 +89,25 @@ sudo systemctl restart nginx
  ufw allow 22
  ufw allow 443
  ufw enable
+
+== 4. Автозапуск
+
+создать скрипт запуска
+ nano /home/api-mq-sender/start_api_server.sh
+вставить
+ #!/bin/bash
+ source /home/api-mq-sender/venv/bin/activate
+ cd /home/api-mq-sender
+ uvicorn main:app --host 0.0.0.0 --port 8000
+
+выдать прав
+ chmod +x /home/api-mq-sender/start_api_server.sh
+
+добавить в cron
+ crontab -e
+
+строка
+ @reboot /home/api-mq-sender/start_api_server.sh
+
+
 
