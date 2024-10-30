@@ -3,8 +3,9 @@
 ## # 1. Запуск FastAPI приложения с помощью Uvicorn:
 Убедитесь, что у вас установлен FastAPI и Uvicorn. Если еще не установлено, выполните:
 
+`apt install python3-pip -y`
 
-`pip install fastapi uvicorn`
+`pip install fastapi uvicorn -y`
 
 Запустите FastAPI приложение:
 
