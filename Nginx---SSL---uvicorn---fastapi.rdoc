@@ -54,17 +54,17 @@ Bash
 
  server {
      listen 80;
-     server_name gw1.nagayev.ru;
+     server_name my.domain.ru;
  
      return 301 https://$host$request_uri;
  }
  
  server {
      listen 443 ssl; 
-     server_name gw1.nagayev.ru; 
+     server_name my.domain.ru; 
  
-     ssl_certificate /etc/letsencrypt/live/gw1.nagayev.ru/fullchain.pem;
-     ssl_certificate_key /etc/letsencrypt/live/gw1.nagayev.ru/privkey.pem;
+     ssl_certificate /etc/letsencrypt/live/my.domain.ru/fullchain.pem;
+     ssl_certificate_key /etc/letsencrypt/live/my.domain.ru/privkey.pem;
  
      location / {
          proxy_pass http://127.0.0.1:8000;  # Uvicorn api server deployed
