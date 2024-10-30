@@ -1,6 +1,6 @@
-# **Для того чтобы запустить FastAPI сервер на порту 8000 через Uvicorn и настроить редирект на SSL с помощью Nginx, следуйте этим инструкциям:**
+= Для того чтобы запустить FastAPI сервер на порту 8000 через Uvicorn и настроить редирект на SSL с помощью Nginx, следуйте этим инструкциям:
 
-## # 1. Запуск FastAPI приложения с помощью Uvicorn:
+== 1. Запуск FastAPI приложения с помощью Uvicorn:
 создать python проект
 
  apt install python3.10-venv
@@ -28,27 +28,25 @@ Bash
 
 Здесь main:app предполагает, что ваш файл называется main.py и содержит объект app из FastAPI.
 
-## # 2. Настройка Nginx для поддержки SSL и редиректа:
+== 2. Настройка Nginx для поддержки SSL и редиректа:
 
 Установка Nginx:
 
-Bash
-
-sudo apt update
-sudo apt install nginx
+ sudo apt update
+ sudo apt install nginx
 
 Получение SSL-сертификата с помощью Certbot:
 
 Установите Certbot и настройте сертификаты:
-
-Bash
-
-sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d ваш_домен -d www.ваш_домен
+ sudo apt install certbot python3-certbot-nginx
+ sudo certbot --nginx -d ваш_домен -d www.ваш_домен
 
 Следуйте инструкциям для завершения получения сертификата.
+По итогу создается серт и происходит автоматическое конфигурирование дефолтных конфигов nginx.
+Можно зайти на сайт и убедиться, что работает редирект с 80 на 443 порт и подтягивается сертификат.
 
-Настройка Nginx для редиректа и прокси:
+
+=== Настройка Nginx для редиректа и прокси:
 
 Откройте файл конфигурации /etc/nginx/sites-available/ваш_сайт
 
@@ -102,15 +100,11 @@ sudo systemctl restart nginx
 
 После выполнения этих шагов ваше FastAPI приложение будет работать на порту 8000 и обрабатываться Nginx с редиректом на HTTPS.
 
-## 3. Установка и настройка UFW:
+== 3. Установка и настройка UFW:
 
-`sudo apt install ufw`
-
-`ufw allow 80`
-
-`ufw allow 22`
-
-`ufw allow 443`
-
-`ufw enable`
+ sudo apt install ufw
+ ufw allow 80
+ ufw allow 22
+ ufw allow 443
+ ufw enable
 
