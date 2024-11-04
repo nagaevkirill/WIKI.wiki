@@ -96,9 +96,22 @@ Bash
  nano /home/api-mq-sender/start_api_server.sh
 вставить
  #!/bin/bash
- source /home/api-mq-sender/venv/bin/activate
- cd /home/api-mq-sender
- uvicorn main:app --host 0.0.0.0 --port 8000
+
+ HOST="127.0.0.1"
+ PORT="8000"
+
+ nc -z -w5 $HOST $PORT
+ STATUS=$?
+ 
+ if [ $STATUS -ne 0 ]; then
+   echo "Port $PORT is closed. Restart script start_api_server.sh"
+   #/home/api-mq-sender/start_api_server.sh
+   source /home/api-mq-sender/venv/bin/activate
+   cd /home/api-mq-sender
+   uvicorn main:app --host 0.0.0.0 --port 8000
+ else
+   echo "Port $PORT is open. Status - Ok "
+ fi
 
 выдать прав
  chmod +x /home/api-mq-sender/start_api_server.sh
