@@ -60,3 +60,6 @@ https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8
 
  connection.close()
  print('DONE')
+
+= Настройка SSL
+установку nginx и сертификатов можно подсмотреть здесь https://github.com/nagaevkirill/WIKI/wiki/Nginx---SSL---uvicorn---fastapi
