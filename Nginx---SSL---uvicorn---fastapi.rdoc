@@ -119,8 +119,9 @@ Bash
 добавить в cron
  crontab -e
 
-строка
+строкb
  @reboot /home/api-mq-sender/start_api_server.sh
+ */1 * * * * /home/api-mq-sender/start_api_server.sh
 
 
 
