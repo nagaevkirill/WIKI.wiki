@@ -1,12 +1,12 @@
 1. Используем VPS сервер Ubuntu 22, подключаемся по ssh
-// настройка firewall ufw
+= Настройка firewall ufw
 2. устанавливаем firewall - apt install ufw // отличный гайд по ufw на openocean https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04
 можно отключить ipv6 sudo nano /etc/default/ufw Change the line that says: IPV6=yes to IPV6=no
 3. смотрим список правил и активирован ли он ufw status verbose (по умолчанию все входящие соединения дропаются, поэтому надо сперва добавить правило для ssh)
 4. добавляем правило для ssh : ufw allow ssh, убедимся через п.3, что правило создано
 5. активируем ufw: ufw enable
 6. проверяем, что соединение ssh не отвалилось
-// установка RabbitMQ
+= Установка RabbitMQ
 1. проще всего использовать скрипт для установки из стороннего репозитория, инструкция https://www.rabbitmq.com/install-debian.html
 2. создаем на сервере bash скрипт, new.sh
 3. вставляем в него код со страницы, запускаем командой bash new.sh
@@ -16,6 +16,7 @@
  sudo systemctl stop rabbitmq-server 
  # start it back
  sudo systemctl start rabbitmq-server
+== Установка GUI
 5. для управления rabbitmq через web морду требуется установить плагин rabbitmq-plugins enable rabbitmq_management
 6. далее через netstat -ntlp смотрим порт на котором идёт прослушка, должен быть 15672
 7. добавляем его в firewall: ufw allow 15672
@@ -27,6 +28,7 @@
  # tag the user with "administrator" for full management UI and HTTP API access
  rabbitmqctl set_user_tags username administrator
 10. входим через web интерфейс, далее не забываем сменить пользователю guest пароль
+== Настройка очередей и проверка работы
 11. создаем при необходимости vhost и очередь в нем
 12. биндим к очереди exchanger (топик) например direct
 13. выдаем прав нашему пользователю (или созданному для работы с api) на очередь
