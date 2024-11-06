@@ -64,4 +64,41 @@ https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8
  print('DONE')
 
 = Настройка SSL
-установку nginx и сертификатов можно подсмотреть здесь https://github.com/nagaevkirill/WIKI/wiki/Nginx---SSL---uvicorn---fastapi
+При передаче сообщений rabbitmq используется протокол amq, поэтому прокси типа nginx не поможет в решении задачи шифрования сообщений.
+Для этого в rabbitmq на стороне сервера существуют внутренние инструменты, в то время, как клиентские библиотеки используют свои возможности.
+
+== Настройка сервера rabbitmq
+Хорошая статья про TLS, сертификаты, дебаг по этому вопросу https://www.rabbitmq.com/docs/ssl
+
+Для начала требуется создать файл конфигурации, после установки скорее всего вы не обнаружите его в соответствующей папке.
+Существует два метода описания настроек: 1. через файл rabbitmq.conf 2. advanced.config
+Используя rabbitmq.conf у меня не удалось запустить службу, поэтому пример с advanced.config
+ touch /etc/rabbitmq/advanced.config
+
+Минимальные настройки для SSL:
+ [
+  {rabbit, [
+     {ssl_listeners, [5671]},
+     {ssl_options, [{cacertfile, "/etc/rabbitmq/certs/ca_certificate.pem"},
+                    {certfile,   "/etc/rabbitmq/certs/server_mq1.nagayev.ru_certificate.pem"},
+                    {keyfile,    "/etc/rabbitmq/certs/server_mq1.nagayev.ru_key.pem"},
+                    {verify,     verify_peer},
+                    {fail_if_no_peer_cert, true}]}
+   ]}
+ ].
+
+требуется указать сертификаты, которые можно сгенерировать с помощью библиотеки python-, или описанный на сайте https://www.rabbitmq.com/docs/ssl#automated-certificate-generation-transcript прием:
+ git clone https://github.com/rabbitmq/tls-gen tls-gen
+ cd tls-gen/basic
+ # private key password
+ make PASSWORD=bunnies
+ make verify
+ make info
+ ls -l ./result
+
+для того, чтобы настройки применились необходимо перезапустить службу
+ systemctl restart rabbitmq-server.service
+
+Для проверки, что настройки по ssl сработали корректно можно использовать следующую команду (там проверим расположение конфигурационного файла и убедимся, что подключился новый порт для приема сообщений с отметкой ssl
+rabbitmq-diagnostics status
+ 
