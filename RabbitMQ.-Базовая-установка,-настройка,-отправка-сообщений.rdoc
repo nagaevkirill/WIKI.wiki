@@ -75,7 +75,7 @@ https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8
 Используя rabbitmq.conf у меня не удалось запустить службу, поэтому пример с advanced.config
  touch /etc/rabbitmq/advanced.config
 
-Минимальные настройки для SSL:
+Минимальные настройки для SSL / TLS:
  [
   {rabbit, [
      {ssl_listeners, [5671]},
@@ -101,4 +101,7 @@ https://github.com/nagaevkirill/WIKI_webdev/assets/74528930/d40e437b-b999-41dd-8
 
 Для проверки, что настройки по ssl сработали корректно можно использовать следующую команду (там проверим расположение конфигурационного файла и убедимся, что подключился новый порт для приема сообщений с отметкой ssl
 rabbitmq-diagnostics status
+
+== Включение ssl на стороне приложения
+
  
