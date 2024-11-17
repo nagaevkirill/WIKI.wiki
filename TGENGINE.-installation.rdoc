@@ -28,3 +28,81 @@
 
 Запустить 
  python3 tg_engine.py
+
+= Код
+    import time
+    
+    import pika
+    import json
+    from telegram.client import Telegram
+    import _CREDS as mq
+    
+    # Конфигурация RabbitMQ
+    RABBITMQ_HOST = mq.server
+    QUEUE_NAME = mq.queue
+    
+    # Конфигурация TDLib
+    API_ID = mq.api_id
+    API_HASH = mq.api_hash
+    PHONE_NUMBER = mq.phone
+    
+    # Функция отправки сообщения в Telegram
+    def send_message(tdlib_client, chat_id, text):
+        tdlib_client.send_message(
+                    chat_id = chat_id,
+                    text = text,
+                )
+        time.sleep(0.3)
+    
+    # Функция обработки сообщений из RabbitMQ
+    def process_message(tdlib_client, channel, method, properties, body):
+        try:
+            message = json.loads(body)
+            chat_id = message.get('chat_id')
+            text = message.get('text')
+            if chat_id and text:
+                send_message(tdlib_client, chat_id, text)
+                print(f"Message sent to chat {chat_id}: {text}")
+            else:
+                print("Invalid message format:", message)
+        except Exception as e:
+            print("Error processing message:", e)
+        # finally:
+        #     channel.basic_ack(delivery_tag=method.delivery_tag)
+    
+    # Основной код
+    def main():
+        # Настройка TDLib
+        tdlib_client = Telegram(
+            api_id = API_ID,
+            api_hash = API_HASH,
+            phone = PHONE_NUMBER,
+            # library_path='tdlib/libtdjson.dylib', если библиотека установленная по умолчанию не подходит можно указать напрямую
+            database_encryption_key=mq.database_encryption_key,
+            files_directory=mq.files_directory
+        )
+        tdlib_client.login(blocking=True)
+    
+        # Настройка RabbitMQ
+        creds = pika.credentials.PlainCredentials(mq.user, mq.userpass)
+        connection = pika.BlockingConnection(pika.ConnectionParameters(mq.server, mq.port, mq.v_host, creds))
+        channel = connection.channel()
+    
+        # Подписка на очередь
+        channel.basic_consume(
+            queue=QUEUE_NAME,
+            on_message_callback=lambda ch, method, props, body: process_message(tdlib_client, ch, method, props, body),
+            auto_ack=True
+        )
+    
+        print("Listening for messages...")
+        try:
+            channel.start_consuming()
+        except KeyboardInterrupt:
+            print("Shutting down...")
+        finally:
+            connection.close()
+    
+    if __name__ == "__main__":
+        main()
+
