@@ -1,0 +1,13 @@
+Установка VMWare Tools на Ubuntu 24
+ sudo apt install open-vm-tools-desktop
+
+Шеринг папок
+ https://askubuntu.com/questions/29284/how-do-i-mount-shared-folders-in-ubuntu-using-vmware-tools
+
+если коротко
+1. добавить в настройках вирт машины папку (хоста) для шеринга
+2. проверить в виртуальной машине название (и саму готовность шеринга)
+ vmware-hgfsclient
+3. подключить папку к вирт машине
+ sudo vmhgfs-fuse .host:/my-shared-folder /mnt/ -o allow_other -o uid=1000
+
