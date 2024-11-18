@@ -52,10 +52,14 @@
     
     # Функция отправки сообщения в Telegram
     def send_message(tdlib_client, chat_id, text):
-        tdlib_client.send_message(
+        chat_id: int
+        result = tdlib_client.send_message(
                     chat_id = chat_id,
                     text = text,
                 )
+        result.wait()
+        print(result.update)
+    
         time.sleep(0.3)
     
     # Функция обработки сообщений из RabbitMQ
