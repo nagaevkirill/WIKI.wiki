@@ -114,3 +114,31 @@
     if __name__ == "__main__":
         main()
 
+== Cкрипт запуска tg_engine
+ #!/bin/bash
+ source /home/tg_engine/bin/activate
+ python /home/tg_engine/tg_engine.py
+ deactivate
+
+== Скрипты отслеживания статуса и перезапуска приложения для crontab
+
+скрипт отслеживания наличия в процессах запущенного tg_engine.py
+ #!/bin/bash
+ 
+ APP_PATH="/home/tg_engine/tg_engine.py"
+ #  ^z                    ^c ^a          ^h          ^`               ^o
+ START_CMD="bash /home/run_tg_engine.sh"
+ 
+ #  ^= ^`       ^` ^o    ,        ^c ^i             ^`   ^f   ^a ^a
+ pgrep -f "$APP_PATH" > /dev/null 2>&1
+ 
+ if [ $? -ne 0 ]; then
+     echo "$(date '+%Y-%m-%d %H:%M:%S') Engine is not running. Starting..."
+     cd $(dirname "$APP_PATH")
+     eval $START_CMD
+ else
+     echo "$(date '+%Y-%m-%d %H:%M:%S') Engine is running."
+ fi
+
+прописываем его запуск каждую минуту и пишем в логи
+ * * * * * /home/autorun_tg_engine.sh >> /logs/tgengine/tg_engine_status.log
