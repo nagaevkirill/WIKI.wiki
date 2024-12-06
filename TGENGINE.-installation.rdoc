@@ -114,7 +114,7 @@
     if __name__ == "__main__":
         main()
 
-== Cкрипт запуска tg_engine
+== Cкрипт запуска tg_engine (run_tg_engine.sh)
  #!/bin/bash
  source /home/tg_engine/bin/activate
  python /home/tg_engine/tg_engine.py
