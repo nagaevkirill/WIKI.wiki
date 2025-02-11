@@ -44,7 +44,7 @@
 
  # Проверяем, превышает ли загрузка порог
  if [ "$CPU_LOAD_INT" -gt $THRESHOLD ]; then
-   echo "CPU Load ($CPU_LOAD%) exceeded threshold ($THRESHOLD%). Rebooting the server."
-   sudo reboot
+   echo "CPU Load ($CPU_LOAD%) exceeded threshold ($THRESHOLD%). Restarting softether-vpnserver."
+   sudo systemctl restart softether-vpnserver
  fi
 
