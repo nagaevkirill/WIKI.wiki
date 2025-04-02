@@ -11,26 +11,24 @@
  reboot
 = 2.
  crontab -e 
-далее 
+
  # min hour dom month dow command
  0 4 * * * /sbin/shutdown -r now
 = 3.
-Шаги:
-1. Создаем скрипт проверки загрузки CPU, если сред знач больше 95%, то рестарт сервера.
-2. Настраиваем cron для выполнения проверки каждую минуту.
 
-создаем скрипт 
+
+ 
  touch /home/cpu_check.sh
-делаем его исполняемым 
+
  chmod +x /home/cpu_check.sh
-вызываем планировщик
+
  crontab -e
-далее добавляем этот скрипт на выполнение каждую минуту
+
  * * * * * /home/cpu_check.sh >> /var/log/cpu_check.log 2>&1
 
-Сам скрипт
+
  nano /home/cpu_check.sh
-далее
+script
  #!/bin/bash
 
  # Установим порог для загрузки CPU (95%)
