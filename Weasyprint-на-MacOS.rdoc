@@ -1,0 +1,23 @@
+установить brew
+ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+проверить версию  
+ brew --version
+
+и выполнить доп шаги
+ echo >> /Users/k/.zprofile
+ echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/k/.zprofile
+ eval "$(/opt/homebrew/bin/brew shellenv)"
+
+установить weasyprint
+ brew install cairo pango gdk-pixbuf libffi
+
+на мак с М1 требуется вручную установить simlinkи
+ sudo ln -s /opt/homebrew/opt/glib/lib/libgobject-2.0.0.dylib /usr/local/lib/gobject-2.0
+ sudo ln -s /opt/homebrew/opt/pango/lib/libpango-1.0.dylib /usr/local/lib/pango-1.0
+ sudo ln -s /opt/homebrew/opt/harfbuzz/lib/libharfbuzz.dylib /usr/local/lib/harfbuzz
+ sudo ln -s /opt/homebrew/opt/fontconfig/lib/libfontconfig.1.dylib /usr/local/lib/fontconfig-1
+ sudo ln -s /opt/homebrew/opt/pango/lib/libpangoft2-1.0.dylib /usr/local/lib/pangoft2-1.0
+
+проверить weasyprint
+ weasyprint --info
