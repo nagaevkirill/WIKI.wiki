@@ -3,6 +3,8 @@
 == 1. Запуск FastAPI приложения с помощью Uvicorn:
 создать python проект
 
+ apt update
+ apt upgrade
  apt install python3.10-venv
  apt install python3-pip -y
  python3 -m venv api-mq-sender
