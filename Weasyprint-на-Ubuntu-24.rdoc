@@ -1,2 +1,7 @@
-установить в venv  
-pip install requests pango jinja2 weasyprint
+установить в систему
+ apt install weasyprint libpangocairo-1.0-0
+
+установить в проект в venv  
+ pip install pango jinja2
+
+проверка 
