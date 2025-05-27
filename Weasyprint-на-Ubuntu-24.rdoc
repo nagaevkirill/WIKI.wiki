@@ -5,3 +5,4 @@
  pip install pango jinja2
 
 проверка 
+ weasyprint --info
