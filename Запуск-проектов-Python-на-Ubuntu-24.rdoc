@@ -1,1 +1,22 @@
-f 
+== Пререквизиты
+
+Обновить apt
+ apt update
+ apt upgrade
+
+установить ufw
+ apt install ufw
+
+настроить ufw
+ ufw allow ssh
+ ufw enable
+
+установить python
+ apt install python3-full
+
+== Подготовка проекта
+
+создать проект python
+ python3 -m venv /home/tg_engine
+ cd /home/tg_engine
+ touch tg_engine.py
