@@ -1,0 +1,2 @@
+установить в venv  
+pip install requests pango jinja2 weasyprint
