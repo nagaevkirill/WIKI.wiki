@@ -93,9 +93,12 @@ Bash
  ufw enable
 
 == 4. Автозапуск
+установить nc (netcat) для работы скрипта
+ apt install ncat
 
 создать скрипт запуска
  nano /home/api-mq-sender/start_api_server.sh
+
 вставить
  #!/bin/bash
 
