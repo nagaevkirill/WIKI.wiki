@@ -1,0 +1,11 @@
+Скопировать проект на сервер
+
+зайти в вирт окружение и установить компоненты
+ pip install djangorestframework djoser django-cors-headers
+
+далее указать в settings.py в поле allow hosts IP адреса сервера, на которых будет висеть Django
+ ALLOWED_HOSTS = [
+    '188.120.253.1',
+ ]
+
+запустить сервер в режиме разработки - python manage.py runserver 0.0.0.0:8000 (если указано 0.0.0.0 то будут прослушиваться все адреса)
