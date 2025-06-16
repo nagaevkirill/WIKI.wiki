@@ -1,34 +1,11 @@
 = Для того чтобы запустить FastAPI сервер на порту 8000 через Uvicorn и настроить редирект на SSL с помощью Nginx, следуйте этим инструкциям:
 
-== 1. Запуск FastAPI приложения с помощью Uvicorn:
-создать python проект
+== 1. Запуск Django с помощью Gunicorn:
 
- apt update
- apt upgrade
- apt install python3.10-venv
- apt install python3-pip -y
- python3 -m venv api-mq-sender
- cd api-mq-sender
+установить в проект Django gunicorn
+ pip install gunicorn
 
-добавить FastAPI и Uvicorn. Если еще не установлено, выполните:
- pip install fastapi uvicorn
-
-добавить main.py:
-
- from fastapi import FastAPI
- app = FastAPI()
- 
- @app.get("/")
- async def root():
-     return {"message": "Hello World"}
-
-Запустите FastAPI приложение:
-
-Bash
-
- uvicorn main:app --host 0.0.0.0 --port 8000
-
-Здесь main:app предполагает, что ваш файл называется main.py и содержит объект app из FastAPI.
+ gunicorn backend.wsgi:application --bind 0.0.0.0:8000
 
 == 2. Настройка Nginx для поддержки SSL и редиректа:
 
@@ -97,36 +74,39 @@ Bash
  apt install ncat
 
 создать скрипт запуска
- nano /home/api-mq-sender/start_api_server.sh
+ nano /home/kele_lk_backend/start_django_gunicorn.sh
 
 вставить
- #!/bin/bash
 
+ #!/bin/bash
+ 
  HOST="127.0.0.1"
  PORT="8000"
-
+ 
  nc -z -w5 $HOST $PORT
  STATUS=$?
  
  if [ $STATUS -ne 0 ]; then
    echo "Port $PORT is closed. Restart script start_api_server.sh"
-   #/home/api-mq-sender/start_api_server.sh
-   source /home/api-mq-sender/venv/bin/activate
-   cd /home/api-mq-sender
-   uvicorn main:app --host 0.0.0.0 --port 8000
+   #/home/kele_lk_backend/start_django_gunicorn.sh
+   source /home/kele_lk_backend/bin/activate
+   cd /home/kele_lk_backend/
+   gunicorn backend.wsgi:application --bind 0.0.0.0:8000
  else
    echo "Port $PORT is open. Status - Ok "
  fi
 
 выдать прав
- chmod +x /home/api-mq-sender/start_api_server.sh
+ chmod +x /home/kele_lk_backend/start_django_gunicorn.sh
 
 добавить в cron
  crontab -e
 
-строкb
- @reboot /home/api-mq-sender/start_api_server.sh
- */1 * * * * /home/api-mq-sender/start_api_server.sh
+строки
+ # min hour dom month dow command
+ @reboot /home/kele_lk_backend/start_django_gunicorn.sh
+ */1 * * * * /home/kele_lk_backend/start_django_gunicorn.sh
+
 
 
 
